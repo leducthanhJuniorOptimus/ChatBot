@@ -1,0 +1,9 @@
+Đầu Tiên Lên Google và vào link này https://ollama.com/
+Thứ hai tải về như bình thường
+Thứ Ba Kiểm Tra Version vào cmd chạy lệnh ollama --version
+Thứ Tư Chạy lên khởi chạy ollama trên Localhost bằng lệnh ollama run llama3 để nó tải khoảng 7gb vì là lần đầu
+Thứ 5: Khi khởi chạy xong thì ae có thể test trong terminal luôn
+Thứ 6 :Chạy http://localhost:11434/ xem có dòng Ollama is running là đúng
+Thứ 7 : Tận Hưởng Thành Qủa Thôi
+-------------------------------------
+Import Database

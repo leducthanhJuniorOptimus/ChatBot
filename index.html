@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chat Tư Vấn Mỹ Phẩm</title>
+    <style>
+        :root {
+            --bpSpacing-1: 8px;
+            --primary-color: #06c;
+            --user-color: #0a7;
+            --bg-color: #f9fafb;
+            --border-color: #ddd;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        body {
+            font-family: system-ui, -apple-system, sans-serif;
+            margin: 0;
+            background: var(--bg-color);
+        }
+
+        /* Floating chat button */
+        .chat-toggle-btn {
+            z-index: 9998;
+            position: fixed;
+            bottom: 1.5rem;
+            right: 1.5rem;
+            height: 4rem;
+            width: 4rem;
+            border-radius: 9999px;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .chat-toggle-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Chat container */
+        .chat-container {
+            z-index: 9997;
+            position: fixed;
+            bottom: 6rem;
+            right: 1.5rem;
+            width: 320px;
+            max-height: 400px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            display: none;
+            flex-direction: column;
+            overflow: hidden;
+            transition: opacity 0.3s ease, transform 0.3s ease;
+        }
+
+        .chat-container.open {
+            display: flex;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .chat-container.closed {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        /* Message list */
+        .bpMessageListContainer {
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+            overflow-x: hidden;
+            width: 100%;
+            box-sizing: border-box;
+            flex-grow: 1;
+            padding: var(--bpSpacing-1);
+            position: relative;
+        }
+
+        .msg {
+            margin: 8px;
+            padding: 10px 14px;
+            border-radius: 12px;
+            max-width: 80%;
+            word-wrap: break-word;
+            font-size: 14px;
+            line-height: 1.4;
+        }
+
+        .me {
+            background: var(--user-color);
+            color: white;
+            align-self: flex-end;
+        }
+
+        .bot {
+            background: #e5e7eb;
+            color: #111;
+            align-self: flex-start;
+        }
+
+        .extracted {
+            background: #fef3c7;
+            color: #111;
+            align-self: flex-start;
+            font-size: 12px;
+        }
+
+        /* Input area */
+        .input-container {
+            display: flex;
+            padding: var(--bpSpacing-1);
+            border-top: 1px solid var(--border-color);
+            background: white;
+        }
+
+        #inp {
+            flex-grow: 1;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 8px;
+            font-size: 14px;
+            outline: none;
+        }
+
+        #inp:focus {
+            border-color: var(--primary-color);
+        }
+
+        .send-btn {
+            margin-left: 8px;
+            padding: 8px 16px;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.2s ease;
+        }
+
+        .send-btn:hover {
+            background: #005bb5;
+        }
+    </style>
+</head>
+<body>
+    <button class="chat-toggle-btn" onclick="toggleChat()">💬</button>
+    <div id="chatContainer" class="chat-container closed">
+        <div class="bpMessageListContainer" id="log"></div>
+        <div class="input-container">
+            <input id="inp" placeholder="Nhập tin nhắn..." autocomplete="off">
+            <button class="send-btn" onclick="send()">Gửi</button>
+        </div>
+    </div>
+    <script>
+        const log = document.getElementById('log');
+        const inp = document.getElementById('inp');
+        const chatContainer = document.getElementById('chatContainer');
+
+        function toggleChat() {
+            chatContainer.classList.toggle('open');
+            chatContainer.classList.toggle('closed');
+            if (chatContainer.classList.contains('open')) {
+                inp.focus();
+            }
+        }
+
+        function add(text, className) {
+            const p = document.createElement('div');
+            p.className = `msg ${className}`;
+            p.textContent = text;
+            log.appendChild(p);
+            log.scrollTop = log.scrollHeight;
+        }
+
+        async function send() {
+            const t = inp.value.trim();
+            if (!t) return;
+            add(t, 'me');
+            inp.value = '';
+            const res = await fetch('chat.php', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ message: t })
+            });
+            const data = await res.json();
+            add('Bot: ' + data.reply, 'bot');
+            if (data.found.phone || data.found.email || data.found.address) {
+                add('→ Trích xuất: ' + JSON.stringify(data.found), 'extracted');
+            }
+        }
+
+        // Allow sending message with Enter key
+        inp.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') send();
+        });
+    </script>
+</body>
+</html>
