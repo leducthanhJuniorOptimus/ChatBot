@@ -1,0 +1,22 @@
+{
+  "products": [
+    {
+      "name": "Kem Mặt Na Dưỡng Da",
+      "ingredients": ["Tía Tô", "Trầu Không", "Diếp Cá", "Nha Đam", "Dầu Bưởi", "Dầu Gấc"],
+      "price": "400k",
+      "description": "Kem dưỡng da thiên nhiên giúp làm dịu và tái tạo làn da."
+    },
+    {
+      "name": "Son môi đỏ tự nhiên",
+      "ingredients": ["Dầu dừa", "Sáp ong", "Vitamin E"],
+      "price": "250k",
+      "description": "Son môi dưỡng ẩm, màu đỏ tự nhiên, an toàn cho môi."
+    },
+    {
+      "name": "Kem chống nắng SPF50",
+      "ingredients": ["Lô hội", "Trà xanh", "Hyaluronic Acid"],
+      "price": "320k",
+      "description": "Kem chống nắng bảo vệ da khỏi tia UV, dưỡng ẩm nhẹ."
+    }
+  ]
+}
